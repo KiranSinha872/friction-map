@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Turn team observations into evidence-backed workflow improvements.">
+<title>Friction Map — Workflow research</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="bar"><div class="wrap bar-inner">
+  <a href="./" class="brand"><span class="mark" aria-hidden="true"></span>Friction Map</a>
+  <nav aria-label="Main navigation"><a class="nav-current" href="./">Workspace</a><a href="./portfolio">Developer</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="hero-copy"><h1>Find where work<br>gets stuck</h1><p>Group process notes by bottleneck, then see which fixes your team should review first.</p></div>
+  <figure class="overview" id="overview" hidden>
+    <figcaption>Impact by theme <span id="overview-mode"></span></figcaption>
+    <ol id="overview-list"></ol>
+  </figure>
+</section>
+<section class="workspace" aria-labelledby="workspace-heading">
+  <div class="workspace-head">
+    <div><h2 id="workspace-heading">Workflow workspace</h2><p id="workspace-description">Start with the example or add your own notes.</p></div>
+    <div class="actions" id="workspace-actions"><button id="load-sample">Load example</button><button id="new-workspace">New workspace</button></div>
+  </div>
+  <div id="error" class="notice error" role="alert" hidden></div>
+  <div class="columns">
+    <section class="panel intake" aria-labelledby="notes-heading">
+      <div class="panel-head"><div><h3 id="notes-heading">Process notes</h3></div><span class="pill" id="note-count"></span></div>
+      <div id="editing">
+        <label class="title-label" for="title">Workspace name</label><input id="title" maxlength="80" placeholder="e.g. New hire onboarding">
+        <details id="add" class="add"><summary>Add a note</summary>
+          <form id="note-form">
+            <div class="form-row"><label>Team<input name="team" required maxlength="40" placeholder="e.g. Operations"></label><label>Impact<select name="impact"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></label></div>
+            <label>Observation<textarea name="text" rows="3" required minlength="8" maxlength="500" placeholder="Describe one snag in the workflow"></textarea></label>
+            <button class="primary" type="submit" id="save-note">Save note</button><button class="quiet" id="cancel-note" type="button" hidden>Cancel edit</button>
+          </form>
+        </details>
+        <label class="filter" for="team-filter">Team <select id="team-filter"><option value="">All teams</option></select></label>
+      </div>
+      <div id="notes" class="notes"></div>
+    </section>
+    <section class="panel findings" aria-labelledby="findings-heading">
+      <div class="panel-head"><div><h3 id="findings-heading">Friction report</h3></div><span class="pill" id="mode" hidden></span></div>
+      <div class="analysis-actions" id="analysis-actions"><button class="primary" id="analyze">Analyze with AI</button><button id="scan">Quick scan</button></div>
+      <p class="status" id="status" role="status"></p>
+      <div id="report"></div>
+      <div class="report-actions" id="report-actions" hidden><button id="download">Export Markdown</button><button id="share">Create share link</button></div>
+      <div class="share-output" id="share-output" hidden><label for="share-link">Anyone with this link can read the snapshot</label><div><input id="share-link" readonly><button id="copy">Copy link</button></div></div>
+    </section>
+  </div>
+</section>
+</main>
+<footer class="wrap footer"><span>Friction Map</span><span>AI analysis runs in your browser. Sharing uploads a snapshot.</span></footer>
+<dialog id="share-confirm"><form method="dialog"><h2>Share this report?</h2><p>Anyone with the link can read the report and its original notes for seven days. Remove private material before sharing.</p><div class="actions"><button value="cancel">Cancel</button><button class="primary" value="share">Create link</button></div></form></dialog>
+<dialog id="replace-confirm"><form method="dialog"><h2 id="replace-heading">Replace this workspace?</h2><p>Your current notes and analysis will be replaced in this browser.</p><div class="actions"><button value="cancel">Cancel</button><button class="primary" value="replace">Replace workspace</button></div></form></dialog>
+</body>
+</html>
