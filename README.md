@@ -22,7 +22,7 @@ Friction Map adapts the workflow-discovery problem for student teams, small oper
 
 ## Stack and AI
 
-The frontend uses HTML, CSS, and browser modules. A Fetch API Worker serves the UI and report API. Local development runs the same Worker behind Node with SQLite. Hosting uses Cloudflare Workers and D1 through ChatGPT Sites.
+The frontend uses HTML, CSS, and browser modules. A Fetch API Worker serves the UI and report API. Local development runs the same Worker behind Node with SQLite. Vercel Hobby serves the public frontend and a small same-origin reports API proxy. A Cloudflare Worker with D1 stores report snapshots.
 
 The semantic classifier uses [Transformers.js](https://github.com/huggingface/transformers.js) and [the quantized MiniLM model](https://huggingface.co/Xenova/all-MiniLM-L6-v2), both Apache-2.0. It embeds each note and five theme descriptions as normalized 384-dimensional vectors, then compares them by cosine similarity. Scores below 0.25 or with a top-two margin below 0.025 go to **Needs review**. Impact points sum the user-selected ratings, using 3 for high, 2 for medium, and 1 for low. Suggested actions come from a fixed theme library. The included data is illustrative and the score thresholds have not been validated on a production dataset.
 
