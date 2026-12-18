@@ -1,6 +1,6 @@
 # Friction Map
 
-[Open the workspace](https://friction-map-kiran.vercel.app/) · [Developer portfolio](https://kiransinha872.github.io/)
+[Open the workspace](https://friction-map-kiran.vercel.app/) · [Developer portfolio](https://kiransinha-portfolio.vercel.app/)
 
 Friction Map helps small teams turn scattered process notes into a prioritized list of bottlenecks. Each finding links to the notes behind it and suggests a next step the team can review.
 
