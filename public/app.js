@@ -71,21 +71,28 @@ function render() {
   renderReport();
 }
 
+let removedNote;
+
 function renderNotes() {
   const team = $('team-filter').value;
   const visible = current.notes.filter(note => !team || team === note.team);
   $('notes').replaceChildren(...visible.map(note => {
     const card = el('article',null,'note');
     const meta = el('div',null,'note-meta');
-    meta.append(el('span',note.team),el('span',note.impact,'impact '+note.impact));
+    const teamName = el('span',note.team,'team-name');
+    teamName.title = note.team;
+    meta.append(teamName,el('span',note.impact,'impact '+note.impact));
     if (!sharedId) {
       const controls = el('div',null,'note-controls');
       const edit = button('Edit',() => editNote(note));
       const remove = button('Remove',() => {
+        removedNote = {note,index:current.notes.indexOf(note)};
+        $('removed').hidden = false;
         if (activeNote === note.id) resetForm();
         current.notes = current.notes.filter(item => item.id !== note.id);
         invalidate();
         update();
+        $('undo').focus();
       });
       edit.setAttribute('aria-label','Edit note from '+note.team+': '+note.text);
       remove.setAttribute('aria-label','Remove note from '+note.team+': '+note.text);
@@ -95,19 +102,18 @@ function renderNotes() {
     card.append(meta,el('p',note.text));
     return card;
   }));
-  if (!visible.length) $('notes').append(el('p','Add a note to start mapping your workflow.','empty'));
+  if (!visible.length) $('notes').append(el('p','Start with one delay, repeated task, or missed handoff.','empty'));
 }
 
 function renderReport() {
   $('mode').hidden = !current.mode;
-  $('mode').textContent = current.mode === 'semantic' ? 'AI · semantic' : 'Quick scan';
+  $('mode').textContent = current.mode === 'semantic' ? 'Grouped by meaning' : 'Grouped by keyword';
   $('report-actions').hidden = !current.mode;
   $('status').textContent = busy ? 'Analyzing notes in this browser. The first run downloads the model.' :
-    current.mode === 'semantic' ? 'MiniLM grouped the notes by meaning. Review the evidence before acting.' :
-    current.mode === 'keyword' ? 'Keyword matches grouped these notes. Run AI to compare meanings.' : '';
+    current.mode ? 'Impact points: high 3, medium 2, low 1.' : '';
   if (!current.labels) {
     const empty = el('div',null,'empty');
-    empty.append(el('strong','Your findings will appear here'),el('p','Add notes, then analyze them to see recurring issues and next steps.'));
+    empty.append(el('strong','Ready for review'),el('p','Run an analysis once you have a note to review.'));
     $('overview').hidden = true;
     $('report').replaceChildren(empty);
     return;
@@ -115,7 +121,6 @@ function renderReport() {
   const notes = new Map(current.notes.map(note => [note.id,note]));
   const groups = rank(current.notes,current.labels);
   $('overview').hidden = false;
-  $('overview-mode').textContent = current.mode === 'semantic' ? 'Semantic analysis' : 'Quick scan';
   $('overview-list').replaceChildren(...groups.slice(0,4).map(group => {
     const name = themes.find(item => item.id === group.theme).name;
     const row = el('li');
@@ -246,6 +251,8 @@ function requestReplacement(notes) {
 }
 
 function replaceWorkspace() {
+  removedNote = null;
+  $('removed').hidden = true;
   invalidate();
   current = replacement;
   $('team-filter').value = '';
@@ -322,6 +329,32 @@ async function openSharedReport() {
   }
   render();
 }
+
+$('undo').addEventListener('click',() => {
+  if (!removedNote || sharedId) return;
+  if (current.notes.length >= maxNotes) return message('The workspace is full.');
+  const notes = [...current.notes];
+  notes.splice(removedNote.index,0,removedNote.note);
+  current.notes = notes;
+  removedNote = null;
+  $('removed').hidden = true;
+  invalidate();
+  update();
+  $('add').querySelector('summary').focus();
+});
+
+document.addEventListener('keydown',event => {
+  if (sharedId || !event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.repeat || event.isComposing || document.querySelector('dialog[open]')) return;
+  if (event.code === 'KeyN') {
+    event.preventDefault();
+    $('add').open = true;
+    $('note-form').elements.text.focus();
+  } else if (event.key === 'Enter' && !$('analyze').disabled) {
+    event.preventDefault();
+    $('analyze').click();
+  }
+});
 
 if (sharedId) openSharedReport();
 else render();

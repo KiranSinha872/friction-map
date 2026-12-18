@@ -14,38 +14,36 @@
   <nav aria-label="Main navigation"><a class="nav-current" href="./">Workspace</a><a href="./portfolio">Developer</a></nav>
 </div></header>
 <main class="wrap">
-<section class="hero">
-  <div class="hero-copy"><h1>Find where work<br>gets stuck</h1><p>Group process notes by bottleneck, then see which fixes your team should review first.</p></div>
-  <figure class="overview" id="overview" hidden>
-    <figcaption>Impact by theme <span id="overview-mode"></span></figcaption>
-    <ol id="overview-list"></ol>
-  </figure>
-</section>
 <section class="workspace" aria-labelledby="workspace-heading">
   <div class="workspace-head">
-    <div><h2 id="workspace-heading">Workflow workspace</h2><p id="workspace-description">Start with the example or add your own notes.</p></div>
+    <div><h1 id="workspace-heading">Workflow review</h1><p id="workspace-description">Collect observations and decide what to fix first.</p></div>
     <div class="actions" id="workspace-actions"><button id="load-sample">Load example</button><button id="new-workspace">New workspace</button></div>
   </div>
+  <figure class="overview" id="overview" hidden>
+    <figcaption>Leading themes by impact</figcaption>
+    <ol id="overview-list"></ol>
+  </figure>
   <div id="error" class="notice error" role="alert" hidden></div>
   <div class="columns">
     <section class="panel intake" aria-labelledby="notes-heading">
       <div class="panel-head"><div><h3 id="notes-heading">Process notes</h3></div><span class="pill" id="note-count"></span></div>
       <div id="editing">
         <label class="title-label" for="title">Workspace name</label><input id="title" maxlength="80" placeholder="e.g. New hire onboarding">
-        <details id="add" class="add"><summary>Add a note</summary>
+        <details id="add" class="add"><summary>Add a note <kbd>Alt N</kbd></summary>
           <form id="note-form">
             <div class="form-row"><label>Team<input name="team" required maxlength="40" placeholder="e.g. Operations"></label><label>Impact<select name="impact"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select></label></div>
             <label>Observation<textarea name="text" rows="3" required minlength="8" maxlength="500" placeholder="Describe one snag in the workflow"></textarea></label>
-            <button class="primary" type="submit" id="save-note">Save note</button><button class="quiet" id="cancel-note" type="button" hidden>Cancel edit</button>
+            <button type="submit" id="save-note">Save note</button><button class="quiet" id="cancel-note" type="button" hidden>Cancel edit</button>
           </form>
         </details>
         <label class="filter" for="team-filter">Team <select id="team-filter"><option value="">All teams</option></select></label>
       </div>
+      <div id="removed" hidden><span role="status">Note removed.</span> <button id="undo">Undo</button></div>
       <div id="notes" class="notes"></div>
     </section>
     <section class="panel findings" aria-labelledby="findings-heading">
-      <div class="panel-head"><div><h3 id="findings-heading">Friction report</h3></div><span class="pill" id="mode" hidden></span></div>
-      <div class="analysis-actions" id="analysis-actions"><button class="primary" id="analyze">Analyze with AI</button><button id="scan">Quick scan</button></div>
+      <div class="panel-head"><div><h3 id="findings-heading">Findings</h3></div><span class="pill" id="mode" hidden></span></div>
+      <div class="analysis-actions" id="analysis-actions"><button class="primary" id="analyze" aria-keyshortcuts="Alt+Enter" title="Analyze notes (Alt + Enter)">Analyze with AI</button><button id="scan">Quick scan</button></div>
       <p class="status" id="status" role="status"></p>
       <div id="report"></div>
       <div class="report-actions" id="report-actions" hidden><button id="download">Export Markdown</button><button id="share">Create share link</button></div>
