@@ -1,6 +1,6 @@
 # Friction Map
 
-[Open the workspace](https://friction-map-kiran.aether-7415.chatgpt.site/) · [Developer portfolio](https://friction-map-kiran.aether-7415.chatgpt.site/portfolio)
+[Open the workspace](https://friction-map-kiran.vercel.app/) · [Developer portfolio](https://kiransinha872.github.io/)
 
 Friction Map helps small teams turn scattered process notes into a prioritized list of bottlenecks. Each finding links to the notes behind it and suggests a next step the team can review.
 
@@ -19,6 +19,8 @@ Friction Map adapts the workflow-discovery problem for student teams, small oper
 - Analyze notes semantically in a Web Worker. Use Quick scan for local keyword-based grouping when the model is unavailable.
 - Open original evidence, view a chart of leading themes, and export the report as Markdown.
 - Explicitly create a seven-day read-only snapshot stored in SQLite or Cloudflare D1.
+
+![The example workspace and its ranked findings](docs/workspace.jpg)
 
 ## Stack and AI
 
